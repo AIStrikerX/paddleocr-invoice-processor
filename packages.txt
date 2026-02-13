@@ -1,4 +1,3 @@
-# System packages required for OpenCV and PaddleOCR
 libgl1-mesa-glx
 libglib2.0-0
 libsm6
