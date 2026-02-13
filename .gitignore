@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OCR Output (too large for git)
+ocr_structure_results*/
+ocr_text_output*/
+ocr_invoice_output/
+test_output_fr/
+
+# PaddleOCR repository (clone during deployment)
+PaddleOCR_repo/
+
+# Model files (will be downloaded on first run)
+# Uncomment if you want to exclude models from git
+# inference_models/
+
+# Test images (optional - keep sample images, exclude large datasets)
+images/english_1000_normal/
+1_Images/
+
+# Temporary files
+*.tmp
+*.log
+temp/
+tmp/
+
+# Keep structure
+!.gitkeep

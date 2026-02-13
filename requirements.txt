@@ -1,0 +1,24 @@
+# Core Dependencies
+streamlit>=1.28.0
+paddlepaddle>=3.0.0
+paddleocr>=3.4.0
+
+# PaddleOCR dependencies
+shapely
+scikit-image
+pyclipper
+lmdb
+tqdm
+numpy
+rapidfuzz
+opencv-python-headless  # Use headless for deployment (no GUI)
+opencv-contrib-python-headless
+Pillow
+pyyaml
+requests
+albumentations
+albucore
+packaging
+
+# Additional utilities
+python-multipart  # For file uploads in Streamlit

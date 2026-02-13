@@ -1,0 +1,26 @@
+﻿============================================================
+BATCH OCR PROCESSING RESULTS
+============================================================
+
+FOLDERS PROCESSED:
+1. english_1000_normal    : 0/10 successful (needs debugging)
+2. french invoices        : 4/10 successful ✓
+3. hand written english   : Partially started (interrupted)
+
+SUCCESSFUL OUTPUTS:
+✓ ocr_text_output_french_invoices/ (4 files)
+  - FACTU2015010036_structure.txt
+  - FACTU2015020048_structure.txt
+  - FACTU2015030047_structure.txt
+  - FACTU2015040045_structure.txt
+
+✓ ocr_structure_results_french_invoices/ (4 JSON files)
+
+NEXT STEPS:
+1. Debug "list index out of range" error for some images
+2. Complete handwritten English processing
+3. Fix English 1000 normal template processing
+
+The French invoices are working correctly with the French
+dictionary selection!
+============================================================

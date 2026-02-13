@@ -1,0 +1,37 @@
+﻿============================================================
+CHINESE TEXT ISSUE - FIXED! ✅
+============================================================
+
+PROBLEM:
+- OCR was outputting Chinese/garbled characters
+- Example: 计陂忖鄙蜿鲶先与月要关地鄙鄙蜿月鲶，月椤月拳忖蜿陂忖蜿录鄙1汴
+
+ROOT CAUSE:
+- Using Chinese character dictionary (ppocr_keys_v1.txt)
+- Even though lang='en' was set, the recognition dictionary was Chinese
+
+FIX APPLIED:
+- Changed rec_char_dict_path from 'ppocr_keys_v1.txt' to 'en_dict.txt'
+- Added language-based dictionary selection logic
+- Now automatically selects correct dictionary based on lang parameter
+
+RESULT - WORKING!:
+- Now correctly recognizing Portuguese text:
+  * Brisa - Concessao Rodoviaria
+  * Estacionamento (Parking)
+  * FACTURA SIMPLIFICADA (Simplified Invoice)
+  * Montepio Geral (Bank)
+  * Data e Hora (Date and Time)
+
+YOUR INVOICES:
+- Language: Portuguese
+- Type: Receipts from Lisbon (parking, tolls, banks)
+- Recognition: Excellent with lang='en' setting
+
+LANGUAGE SUPPORT:
+- lang='en' → en_dict.txt (English, Portuguese, Spanish, etc.)
+- lang='ch' → ppocr_keys_v1.txt (Chinese)
+- lang='fr' → french_dict.txt (French)
+
+ALL FILES PROCESSED SUCCESSFULLY: 5/5 ✓
+============================================================

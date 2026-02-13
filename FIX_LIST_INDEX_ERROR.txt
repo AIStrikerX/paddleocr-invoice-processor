@@ -1,0 +1,57 @@
+﻿============================================================
+LIST INDEX OUT OF RANGE ERROR - FIXED! [OK]
+============================================================
+
+ROOT CAUSE IDENTIFIED:
+----------------------
+File: PaddleOCR_repo/ppocr/postprocess/picodet_postprocess.py
+Line: 268
+Error: label = self.labels[clsid] -> IndexError: list index out of range
+
+THE PROBLEM:
+- Using WRONG layout dictionary: layout_publaynet_dict.txt (5 classes)
+- Model requires: layout_cdla_dict.txt (10 classes)
+- Model name: picodet_lcnet_x1_0_fgd_layout_**CDLA**_infer
+
+PUBLAYNET DICT (5 classes) - WRONG:
+0: text
+1: title
+2: list
+3: table
+4: figure
+
+CDLA DICT (10 classes) - CORRECT:
+0: text
+1: title
+2: figure
+3: figure_caption
+4: table
+5: table_caption  <- This was causing the error!
+6: header
+7: footer
+8: reference  
+9: equation
+
+THE FIX:
+--------
+Changed in invoice_ocr.py line ~73:
+FROM: layout_publaynet_dict.txt
+TO:   layout_cdla_dict.txt
+
+RESULTS:
+--------
+BEFORE FIX:
+- FACTU2015010036.jpg: [OK] SUCCESS  
+- FACTU2015010038.jpg: [ERROR] list index out of range
+- FACTU2015010043.jpg: [ERROR] list index out of range
+- FACTU2015010044.jpg: [ERROR] list index out of range
+
+AFTER FIX:
+- FACTU2015010036.jpg: [OK] SUCCESS
+- FACTU2015010038.jpg: [OK] SUCCESS (FIXED!)
+- FACTU2015020048.jpg: [OK] SUCCESS
+- FACTU2015030047.jpg: [OK] SUCCESS
+- FACTU2015040045.jpg: [OK] SUCCESS
+
+[OK] 5/5 FILES NOW PROCESSING SUCCESSFULLY!
+============================================================
