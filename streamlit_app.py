@@ -24,6 +24,7 @@ from typing import Any
 
 import numpy as np
 import streamlit as st
+import gc
 
 # Ensure PaddleOCR repo is available
 from setup_paddleocr import setup_paddleocr_repo
@@ -33,8 +34,26 @@ if not setup_paddleocr_repo():
 
 from invoice_ocr import InvoiceOCR
 
+# Memory optimization settings
+st.set_page_config(
+    page_title="PaddleOCR Invoice Processor",
+    page_icon="📄",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
+
+# Cache OCR engine to avoid reloading models (saves memory)
+@st.cache_resource(show_spinner=False)
+def get_ocr_engine(lang: str):
+    """Get cached OCR engine instance"""
+    return InvoiceOCR(lang=lang, use_gpu=False)
+
+def clear_memory():
+    """Force garbage collection to free memory"""
+    gc.collect()
 
 PRESET_FOLDERS = {
     "english_1000_normal": {

@@ -1,10 +1,15 @@
 [server]
-maxUploadSize = 200  # Max file size in MB
+maxUploadSize = 10  # Reduced from 200MB to save memory
 enableXsrfProtection = false
 enableCORS = false
+maxMessageSize = 50  # Limit message size
 
 [browser]
 gatherUsageStats = false
+
+[runner]
+magicEnabled = false
+fastReruns = true
 
 [theme]
 primaryColor = "#FF4B4B"

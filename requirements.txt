@@ -1,24 +1,23 @@
-# Core Dependencies
+# Core Dependencies - Optimized for Streamlit Cloud (1GB RAM)
 streamlit>=1.28.0
-paddlepaddle>=3.0.0
-paddleocr>=3.4.0
 
-# PaddleOCR dependencies
+# PaddlePaddle CPU-only (lighter than GPU version)
+paddlepaddle==3.0.0
+
+# PaddleOCR - use specific version
+paddleocr>=2.7.0
+
+# Essential dependencies only (removed heavy optional packages)
 shapely
-scikit-image
 pyclipper
 lmdb
 tqdm
-numpy
+numpy<2.0.0
 rapidfuzz
-opencv-python-headless  # Use headless for deployment (no GUI)
-opencv-contrib-python-headless
+opencv-python-headless==4.8.0.74  # Headless version is lighter
 Pillow
 pyyaml
 requests
-albumentations
-albucore
-packaging
 
 # Additional utilities
-python-multipart  # For file uploads in Streamlit
+python-multipart

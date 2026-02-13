@@ -28,9 +28,9 @@ test_output_fr/
 # PaddleOCR repository (clone during deployment)
 PaddleOCR_repo/
 
-# Model files (will be downloaded on first run)
-# Uncomment if you want to exclude models from git
-# inference_models/
+# Model files - EXCLUDE FROM GIT to save space and memory
+# Models will be downloaded on first run
+inference_models/
 
 # Test images (optional - keep sample images, exclude large datasets)
 images/english_1000_normal/
